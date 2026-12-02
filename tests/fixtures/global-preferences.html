@@ -1,0 +1,32 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Préférences</title>
+<button id="manage">Gestion des cookies</button>
+<div id="didomi-host" hidden>
+  <div role="dialog" aria-label="Cookies">
+    <div><h2>Vous autorisez</h2>
+      <button data-choice="no" onclick="select('no')">Refuser</button>
+      <button data-choice="yes" onclick="select('yes')">Accepter</button>
+    </div>
+    <div><span>Mesurer les contenus</span><button>Refuser</button><button>Accepter</button></div>
+    <button id="save">Enregistrer mes choix</button>
+  </div>
+</div>
+<script>
+let chosen;
+const host = document.querySelector('#didomi-host');
+function select(choice) {
+  chosen = choice;
+  for (const button of host.querySelectorAll('[data-choice]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.choice === chosen));
+  }
+}
+document.querySelector('#manage').onclick = () => {
+  select(document.cookie.includes('didomi_token=yes') ? 'yes' : 'no');
+  host.hidden = false;
+};
+document.querySelector('#save').onclick = () => {
+  if (new URLSearchParams(location.search).has('mismatch')) chosen = 'yes';
+  if (chosen) document.cookie = 'didomi_token=' + chosen + '; path=/';
+  if (chosen === 'yes') document.cookie = '_ga_MEASUREMENT123=FIXTURE_PRIVATE; path=/';
+  host.hidden = true;
+};
+</script></html>

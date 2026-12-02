@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<div role="dialog" aria-label="Bannière">
+  <p>Choisissez vos cookies.</p>
+  <button id="preferences">Gérer mes préférences</button>
+  <button id="accept">Tout accepter</button>
+</div>
+<div role="dialog" aria-label="Préférences" hidden>
+  <p>Gérer les cookies facultatifs.</p>
+  <button id="reject">Continuer sans accepter</button>
+</div>
+<script>
+  const [banner, settings] = document.querySelectorAll('[role="dialog"]');
+  document.querySelector("#preferences").onclick = () => {
+    banner.hidden = true;
+    settings.hidden = false;
+  };
+  document.querySelector("#reject").onclick = () => {
+    document.cookie = "OptanonConsent=FIXTURE_PRIVATE_REJECT; path=/";
+    settings.hidden = true;
+  };
+  const accept = document.querySelector("#accept");
+  accept.disabled = new URLSearchParams(parent.location.search).has("disabled");
+  accept.onclick = () => {
+    document.cookie = "_fbp=FIXTURE_PRIVATE_ACCEPT; path=/";
+    banner.hidden = true;
+  };
+</script>
+</html>

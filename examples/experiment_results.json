@@ -1,0 +1,3415 @@
+{
+  "study": "tracklens_controlled_tracking_lab_v1",
+  "started_utc": "2026-12-01T20:03:27.769331+00:00",
+  "finished_utc": "2026-12-01T20:03:52.064508+00:00",
+  "browser": {
+    "chromium_version": "159.0.8154.6",
+    "sandbox_enabled": true,
+    "locale": "fr-FR",
+    "timezone": "Europe/Paris",
+    "context_per_order": true,
+    "traffic_scope": "loopback_only"
+  },
+  "model": {
+    "currency_rates_to_eur": {
+      "EUR": "1",
+      "USD": "0.80"
+    },
+    "paid_campaigns": [
+      {
+        "utm_source": "demo_search",
+        "utm_medium": "cpc",
+        "utm_campaign": "winter_search",
+        "spend_eur": 100
+      },
+      {
+        "utm_source": "demo_social",
+        "utm_medium": "paid_social",
+        "utm_campaign": "winter_social",
+        "spend_eur": 50
+      }
+    ],
+    "attribution": "Exact match on all three campaign fields. Other hits receive no paid credit.",
+    "counting": "One conversion per accepted analytics POST. No deduplication or modelling.",
+    "consent": "Only an explicit grant is eligible for optional measurement. Pending is denied by default."
+  },
+  "experiments": [
+    {
+      "summary": {
+        "scenario": "baseline",
+        "stage": "before",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 200.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.333333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": 0.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -33.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The confirmed receipt triggers one accurately valued purchase after consent.",
+        "correction": "Reference replay. The same receipt dispatch remains in place.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "before",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "before",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "before",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "before",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "before",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "baseline",
+          "stage": "before",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "baseline",
+          "stage": "before",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "baseline",
+          "stage": "before",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "baseline",
+                "stage": "before",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "baseline",
+                "stage": "before",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "baseline",
+                "stage": "before",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "baseline",
+        "stage": "after",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 200.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.333333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": 0.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -33.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The confirmed receipt triggers one accurately valued purchase after consent.",
+        "correction": "Reference replay. The same receipt dispatch remains in place.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "after",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "after",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "after",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "after",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "baseline",
+          "stage": "after",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "baseline",
+          "stage": "after",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "baseline",
+          "stage": "after",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "baseline",
+          "stage": "after",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "baseline",
+                "stage": "after",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "baseline",
+                "stage": "after",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "baseline",
+                "stage": "after",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "duplicate",
+        "stage": "before",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 4,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 520.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 3,
+        "reported_paid_revenue_eur": 320.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 50.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 2.133333,
+        "cpa_distortion_vs_eligible_pct": -33.333333,
+        "roas_distortion_vs_eligible_pct": 60.0,
+        "cpa_gap_vs_all_actual_paid_pct": 0.0,
+        "roas_gap_vs_all_actual_paid_pct": 6.666667,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 4,
+        "technical_cause": "A second confirmation dispatch reports LAB-01 twice under the same transaction ID.",
+        "correction": "Remove the second dispatch. Verify one LAB-01 analytics POST and one ledger purchase.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "before",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "before",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "before",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "before",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "before",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "duplicate",
+          "stage": "before",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "duplicate",
+          "stage": "before",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "duplicate",
+          "stage": "before",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "duplicate",
+          "stage": "before",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "duplicate",
+                "stage": "before",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            },
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "duplicate",
+                "stage": "before",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "duplicate",
+                "stage": "before",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "duplicate",
+                "stage": "before",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "duplicate",
+        "stage": "after",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 200.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.333333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": 0.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -33.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "A second confirmation dispatch reports LAB-01 twice under the same transaction ID.",
+        "correction": "Remove the second dispatch. Verify one LAB-01 analytics POST and one ledger purchase.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "after",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "after",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "after",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "after",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "duplicate",
+          "stage": "after",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "duplicate",
+          "stage": "after",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "duplicate",
+          "stage": "after",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "duplicate",
+          "stage": "after",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "duplicate",
+                "stage": "after",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "duplicate",
+                "stage": "after",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "duplicate",
+                "stage": "after",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "missing",
+        "stage": "before",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 2,
+        "reported_unique_transactions": 2,
+        "reported_revenue_eur": 320.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 1,
+        "reported_paid_revenue_eur": 120.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 150.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 0.8,
+        "cpa_distortion_vs_eligible_pct": 100.0,
+        "roas_distortion_vs_eligible_pct": -40.0,
+        "cpa_gap_vs_all_actual_paid_pct": 200.0,
+        "roas_gap_vs_all_actual_paid_pct": -60.0,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-03",
+        "browser_measurement_responses": 2,
+        "technical_cause": "A conditional return skips the analytics dispatch for the LAB-02 receipt.",
+        "correction": "Use the same consent-gated dispatch for LAB-02. Verify the previously absent POST.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "before",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "before",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "before",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "before",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "before",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "missing",
+          "stage": "before",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "missing",
+          "stage": "before",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "missing",
+                "stage": "before",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "missing",
+                "stage": "before",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "missing",
+        "stage": "after",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 200.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.333333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": 0.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -33.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "A conditional return skips the analytics dispatch for the LAB-02 receipt.",
+        "correction": "Use the same consent-gated dispatch for LAB-02. Verify the previously absent POST.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "after",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "after",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "after",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "after",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "missing",
+          "stage": "after",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "missing",
+          "stage": "after",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "missing",
+          "stage": "after",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "missing",
+          "stage": "after",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "missing",
+                "stage": "after",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "missing",
+                "stage": "after",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "missing",
+                "stage": "after",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "value",
+        "stage": "before",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 292.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 92.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 0.613333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": -54.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -69.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The LAB-01 event divides cents by 1,000 instead of 100.",
+        "correction": "Use 100 minor units per EUR. Verify LAB-01 carries 120 EUR and the ledger is unchanged.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "before",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "before",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "before",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "before",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "before",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "value",
+          "stage": "before",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 12,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "value",
+          "stage": "before",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "value",
+          "stage": "before",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "value",
+                "stage": "before",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 12,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "value",
+                "stage": "before",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "value",
+                "stage": "before",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "value",
+        "stage": "after",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 200.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.333333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": 0.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -33.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The LAB-01 event divides cents by 1,000 instead of 100.",
+        "correction": "Use 100 minor units per EUR. Verify LAB-01 carries 120 EUR and the ledger is unchanged.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "after",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "after",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "after",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "after",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "value",
+          "stage": "after",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "value",
+          "stage": "after",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "value",
+          "stage": "after",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "value",
+          "stage": "after",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "value",
+                "stage": "after",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "value",
+                "stage": "after",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "value",
+                "stage": "after",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "currency",
+        "stage": "before",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 376.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 176.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.173333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": -12.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -41.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The LAB-01 event labels a EUR amount as USD. The mock report applies the fixture rate.",
+        "correction": "Use currency from the checkout receipt. Verify LAB-01 carries EUR and requires no conversion.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "before",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "before",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "before",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "before",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "before",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "currency",
+          "stage": "before",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "USD",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "currency",
+          "stage": "before",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "currency",
+          "stage": "before",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "currency",
+                "stage": "before",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "USD",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "currency",
+                "stage": "before",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "currency",
+                "stage": "before",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "currency",
+        "stage": "after",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 200.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.333333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": 0.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -33.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The LAB-01 event labels a EUR amount as USD. The mock report applies the fixture rate.",
+        "correction": "Use currency from the checkout receipt. Verify LAB-01 carries EUR and requires no conversion.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "after",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "after",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "after",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "after",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "currency",
+          "stage": "after",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "currency",
+          "stage": "after",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "currency",
+          "stage": "after",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "currency",
+          "stage": "after",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "currency",
+                "stage": "after",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "currency",
+                "stage": "after",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "currency",
+                "stage": "after",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "attribution",
+        "stage": "before",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 1,
+        "reported_paid_revenue_eur": 120.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 150.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 0.8,
+        "cpa_distortion_vs_eligible_pct": 100.0,
+        "roas_distortion_vs_eligible_pct": -40.0,
+        "cpa_gap_vs_all_actual_paid_pct": 200.0,
+        "roas_gap_vs_all_actual_paid_pct": -60.0,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The LAB-02 event loses its landing campaign fields and becomes unassigned under the mock rule.",
+        "correction": "Carry the landing UTM tuple into LAB-02. Verify paid credit is restored without changing revenue.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "before",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "before",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "before",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "before",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "before",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "attribution",
+          "stage": "before",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "attribution",
+          "stage": "before",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "scenario": "attribution",
+          "stage": "before",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "attribution",
+                "stage": "before",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "attribution",
+                "stage": "before",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "attribution",
+                "stage": "before",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "attribution",
+        "stage": "after",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 200.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.333333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": 0.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -33.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The LAB-02 event loses its landing campaign fields and becomes unassigned under the mock rule.",
+        "correction": "Carry the landing UTM tuple into LAB-02. Verify paid credit is restored without changing revenue.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "after",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "after",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "after",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "after",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "attribution",
+          "stage": "after",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "attribution",
+          "stage": "after",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "attribution",
+          "stage": "after",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "attribution",
+          "stage": "after",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "attribution",
+                "stage": "after",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "attribution",
+                "stage": "after",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "attribution",
+                "stage": "after",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "consent",
+        "stage": "before",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 4,
+        "reported_unique_transactions": 4,
+        "reported_revenue_eur": 500.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 3,
+        "reported_paid_revenue_eur": 300.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 50.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 2.0,
+        "cpa_distortion_vs_eligible_pct": -33.333333,
+        "roas_distortion_vs_eligible_pct": 50.0,
+        "cpa_gap_vs_all_actual_paid_pct": 0.0,
+        "roas_gap_vs_all_actual_paid_pct": 0.0,
+        "non_granted_reported_events": 1,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04",
+        "browser_measurement_responses": 4,
+        "technical_cause": "The analytics guard deliberately admits a saved refusal, allowing the LAB-04 purchase event.",
+        "correction": "Require a saved grant. Verify a successful LAB-04 checkout with zero analytics POSTs.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "before",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "before",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "before",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "before",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "before",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "consent",
+          "stage": "before",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "consent",
+          "stage": "before",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "consent",
+          "stage": "before",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "scenario": "consent",
+          "stage": "before",
+          "order_id": "LAB-04",
+          "event_name": "purchase",
+          "transaction_id": "LAB-04",
+          "value": 100,
+          "currency": "EUR",
+          "consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "consent",
+                "stage": "before",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "consent",
+                "stage": "before",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "consent",
+                "stage": "before",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "consent",
+                "stage": "before",
+                "order_id": "LAB-04",
+                "event_name": "purchase",
+                "transaction_id": "LAB-04",
+                "value": 100,
+                "currency": "EUR",
+                "consent": "denied",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "consent",
+        "stage": "after",
+        "paid_spend_eur": 150,
+        "actual_conversions": 5,
+        "actual_revenue_eur": 550.0,
+        "eligible_conversions": 3,
+        "eligible_revenue_eur": 400.0,
+        "reported_conversions": 3,
+        "reported_unique_transactions": 3,
+        "reported_revenue_eur": 400.0,
+        "actual_paid_conversions": 3,
+        "actual_paid_revenue_eur": 300.0,
+        "eligible_paid_conversions": 2,
+        "eligible_paid_revenue_eur": 200.0,
+        "reported_paid_conversions": 2,
+        "reported_paid_revenue_eur": 200.0,
+        "actual_paid_cpa_eur": 50.0,
+        "eligible_paid_cpa_eur": 75.0,
+        "reported_paid_cpa_eur": 75.0,
+        "actual_paid_roas": 2.0,
+        "eligible_paid_roas": 1.333333,
+        "reported_paid_roas": 1.333333,
+        "cpa_distortion_vs_eligible_pct": 0.0,
+        "roas_distortion_vs_eligible_pct": 0.0,
+        "cpa_gap_vs_all_actual_paid_pct": 50.0,
+        "roas_gap_vs_all_actual_paid_pct": -33.333333,
+        "non_granted_reported_events": 0,
+        "ground_truth_event_ids": "LAB-01|LAB-02|LAB-03|LAB-04|LAB-05",
+        "reported_event_ids": "LAB-01|LAB-02|LAB-03",
+        "browser_measurement_responses": 3,
+        "technical_cause": "The analytics guard deliberately admits a saved refusal, allowing the LAB-04 purchase event.",
+        "correction": "Require a saved grant. Verify a successful LAB-04 checkout with zero analytics POSTs.",
+        "verification": "exact_wire_ledger_and_metric_match"
+      },
+      "ground_truth_events": [
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "after",
+          "transaction_id": "LAB-01",
+          "value_minor": 12000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "after",
+          "transaction_id": "LAB-02",
+          "value_minor": 8000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "after",
+          "transaction_id": "LAB-03",
+          "value_minor": 20000,
+          "currency": "EUR",
+          "saved_consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "after",
+          "transaction_id": "LAB-04",
+          "value_minor": 10000,
+          "currency": "EUR",
+          "saved_consent": "denied",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "event_name": "checkout_completed",
+          "scenario": "consent",
+          "stage": "after",
+          "transaction_id": "LAB-05",
+          "value_minor": 5000,
+          "currency": "EUR",
+          "saved_consent": "pending",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "reported_events": [
+        {
+          "scenario": "consent",
+          "stage": "after",
+          "order_id": "LAB-01",
+          "event_name": "purchase",
+          "transaction_id": "LAB-01",
+          "value": 120,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_search",
+          "utm_medium": "cpc",
+          "utm_campaign": "winter_search"
+        },
+        {
+          "scenario": "consent",
+          "stage": "after",
+          "order_id": "LAB-02",
+          "event_name": "purchase",
+          "transaction_id": "LAB-02",
+          "value": 80,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": "demo_social",
+          "utm_medium": "paid_social",
+          "utm_campaign": "winter_social"
+        },
+        {
+          "scenario": "consent",
+          "stage": "after",
+          "order_id": "LAB-03",
+          "event_name": "purchase",
+          "transaction_id": "LAB-03",
+          "value": 200,
+          "currency": "EUR",
+          "consent": "granted",
+          "utm_source": null,
+          "utm_medium": null,
+          "utm_campaign": null
+        }
+      ],
+      "browser_evidence": [
+        {
+          "transaction_id": "LAB-01",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "consent",
+                "stage": "after",
+                "order_id": "LAB-01",
+                "event_name": "purchase",
+                "transaction_id": "LAB-01",
+                "value": 120,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_search",
+                "utm_medium": "cpc",
+                "utm_campaign": "winter_search"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-02",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "consent",
+                "stage": "after",
+                "order_id": "LAB-02",
+                "event_name": "purchase",
+                "transaction_id": "LAB-02",
+                "value": 80,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": "demo_social",
+                "utm_medium": "paid_social",
+                "utm_campaign": "winter_social"
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-03",
+          "consent_selection": "granted",
+          "consent_route": "direct",
+          "verified_session_storage_value": "granted",
+          "checkout_http_status": 200,
+          "analytics_responses": [
+            {
+              "status": 204,
+              "signal": "measurement",
+              "resource_type": "fetch",
+              "event": {
+                "scenario": "consent",
+                "stage": "after",
+                "order_id": "LAB-03",
+                "event_name": "purchase",
+                "transaction_id": "LAB-03",
+                "value": 200,
+                "currency": "EUR",
+                "consent": "granted",
+                "utm_source": null,
+                "utm_medium": null,
+                "utm_campaign": null
+              }
+            }
+          ]
+        },
+        {
+          "transaction_id": "LAB-04",
+          "consent_selection": "denied",
+          "consent_route": "direct",
+          "verified_session_storage_value": "denied",
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        },
+        {
+          "transaction_id": "LAB-05",
+          "consent_selection": "pending",
+          "consent_route": null,
+          "verified_session_storage_value": null,
+          "checkout_http_status": 200,
+          "analytics_responses": []
+        }
+      ]
+    }
+  ]
+}

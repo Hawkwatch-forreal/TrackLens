@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Boutique de test</title>
+<main><h1>Boutique de test</h1></main>
+<dialog id="cookie-banner" open aria-label="Vos choix de cookies">
+  <p>Les cookies facultatifs servent à mesurer les visites.</p>
+  <button id="onetrust-reject-all-handler">Tout refuser</button>
+  <button id="onetrust-accept-btn-handler">Tout accepter</button>
+</dialog>
+<script>
+  document.cookie = "visitor_FIXTURE_PRIVATE_COOKIE=FIXTURE_PRIVATE_VALUE; path=/";
+  document.cookie = "visitor_FIXTURE_PRIVATE_OTHER=FIXTURE_PRIVATE_VALUE; path=/";
+  fetch("/signals/loader?client_id=FIXTURE_PRIVATE_QUERY");
+
+  const banner = document.querySelector("dialog");
+  document.querySelector("#onetrust-reject-all-handler").onclick = () => {
+    document.cookie = "OptanonConsent=FIXTURE_PRIVATE_REJECT; path=/; SameSite=Lax";
+    banner.close();
+  };
+  document.querySelector("#onetrust-accept-btn-handler").onclick = () => {
+    document.cookie = "OptanonConsent=FIXTURE_PRIVATE_ACCEPT; path=/; SameSite=Lax";
+    document.cookie = "_ga_MEASUREMENT123=FIXTURE_PRIVATE_COOKIE_VALUE; path=/; max-age=3600";
+    navigator.sendBeacon("/signals/collect/FIXTURE_PRIVATE_PATH?cid=FIXTURE_PRIVATE_QUERY",
+                         "FIXTURE_PRIVATE_PAYLOAD");
+    banner.close();
+  };
+</script>
+</html>

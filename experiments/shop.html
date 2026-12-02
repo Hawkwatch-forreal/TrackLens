@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique de démonstration TrackLens</title>
+  <style>
+    :root { font: 16px system-ui, sans-serif; color: #172c2a; background: #f4f3ee; }
+    main { max-width: 39rem; margin: 3rem auto; padding: 0 1.25rem; }
+    article, aside { background: white; border: 1px solid #d5dad3; border-radius: 0.75rem; padding: 1.5rem; }
+    aside { margin-top: 1rem; }
+    h1 { margin-bottom: 0.75rem; font-size: 2rem; }
+    h2 { margin-top: 0; }
+    button { font: inherit; font-weight: 600; padding: 0.65rem 1rem; border: 1px solid #24564a;
+      border-radius: 0.4rem; background: #24564a; color: white; cursor: pointer; margin: 0.25rem 0.25rem 0.25rem 0; }
+    button.secondary { background: white; color: #24564a; }
+    button:disabled { opacity: 0.65; cursor: default; }
+    button:focus-visible { outline: 3px solid #b75a27; outline-offset: 3px; }
+    #price { font-size: 1.5rem; font-weight: 650; }
+  </style>
+  <script defer src="/shop.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Boutique de démonstration</h1>
+    <p>Les produits, commandes et paiements de cette boutique sont fictifs.</p>
+    <article aria-labelledby="product-name">
+      <h2 id="product-name">Produit de démonstration</h2>
+      <p id="price"></p>
+      <button id="purchase" type="button" disabled>Simuler la commande</button>
+      <p id="receipt" role="status"></p>
+    </article>
+    <aside id="cookie-consent" aria-labelledby="cookie-title">
+      <h2 id="cookie-title">Cookies et mesure d’audience</h2>
+      <p>Autoriser l’envoi d’un événement de mesure au serveur local pour cet essai.</p>
+      <button class="secondary" id="reject" type="button">Tout refuser</button>
+      <button id="accept" type="button">Tout accepter</button>
+    </aside>
+    <p id="choice-status" role="status">Mesure facultative en attente de votre choix.</p>
+  </main>
+</body>
+</html>
